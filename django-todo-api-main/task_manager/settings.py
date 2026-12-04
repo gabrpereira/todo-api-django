@@ -2,11 +2,13 @@
 Django settings for task_manager project.
 """
 
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'django-insecure-task-manager-api-secret-key-change-in-production'
+# shortcut: fallback só para dev local; em produção defina DJANGO_SECRET_KEY
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-dev-only-troque-em-producao')
 
 DEBUG = True
 

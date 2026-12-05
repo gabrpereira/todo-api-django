@@ -7,10 +7,16 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# shortcut: fallback só para dev local; em produção defina DJANGO_SECRET_KEY
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-dev-only-troque-em-producao')
+from django.core.exceptions import ImproperlyConfigured
 
-DEBUG = True
+# Produção por padrão: o modo debug só liga com DJANGO_DEBUG=1.
+DEBUG = os.environ.get('DJANGO_DEBUG') == '1'
+
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured('DJANGO_SECRET_KEY não definida. Gere uma chave nova (veja .env.example) e cadastre no ambiente de produção.')
+    SECRET_KEY = 'django-insecure-dev-only-troque-em-producao'
 
 ALLOWED_HOSTS = ['*']
 

@@ -29,7 +29,10 @@ source venv/bin/activate
 # 3. Instale os pacotes necessários
 pip install -r requirements.txt
 
-# 4. Execute as migrações para preparar o banco de dados
+# 4. Ligue o modo desenvolvimento (em produção, defina DJANGO_SECRET_KEY; veja .env.example)
+export DJANGO_DEBUG=1   # Windows PowerShell: $env:DJANGO_DEBUG = "1"
+
+# 4.1 Execute as migrações para preparar o banco de dados
 python manage.py migrate
 
 # 5. (Opcional) Registre um superusuário para acessar o painel administrativo

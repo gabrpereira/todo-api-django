@@ -2,13 +2,21 @@
 Django settings for task_manager project.
 """
 
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'REMOVIDO'
+from django.core.exceptions import ImproperlyConfigured
 
-DEBUG = True
+# Produção por padrão: o modo debug só liga com DJANGO_DEBUG=1.
+DEBUG = os.environ.get('DJANGO_DEBUG') == '1'
+
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured('DJANGO_SECRET_KEY não definida. Gere uma chave nova (veja .env.example) e cadastre no ambiente de produção.')
+    SECRET_KEY = 'django-insecure-dev-only-troque-em-producao'
 
 ALLOWED_HOSTS = ['*']
 

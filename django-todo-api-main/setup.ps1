@@ -63,6 +63,8 @@ Write-Host "      Dependencias instaladas!" -ForegroundColor Green
 # --- Roda as migrations ---
 Write-Host ""
 Write-Host "[4/4] Executando migracoes do banco de dados..." -ForegroundColor Yellow
+# Modo desenvolvimento: sem DJANGO_SECRET_KEY o Django usa uma chave local de teste
+$env:DJANGO_DEBUG = "1"
 python manage.py migrate
 Write-Host "      Banco de dados configurado!" -ForegroundColor Green
 
@@ -72,6 +74,7 @@ Write-Host "   Setup concluido com sucesso!             " -ForegroundColor Green
 Write-Host "=============================================" -ForegroundColor Green
 Write-Host ""
 Write-Host "Para rodar os testes:" -ForegroundColor Cyan
+Write-Host "   $env:DJANGO_DEBUG = '1'  (em cada terminal novo)" -ForegroundColor White
 Write-Host "   python manage.py test tasks --verbosity=2" -ForegroundColor White
 Write-Host ""
 Write-Host "Para iniciar o servidor:" -ForegroundColor Cyan

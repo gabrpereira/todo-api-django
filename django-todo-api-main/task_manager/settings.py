@@ -8,6 +8,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 from django.core.exceptions import ImproperlyConfigured
+from django.core.management.utils import get_random_secret_key
 
 # Produção por padrão: o modo debug só liga com DJANGO_DEBUG=1.
 DEBUG = os.environ.get('DJANGO_DEBUG') == '1'
@@ -16,7 +17,7 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
 if not SECRET_KEY:
     if not DEBUG:
         raise ImproperlyConfigured('DJANGO_SECRET_KEY não definida. Gere uma chave nova (veja .env.example) e cadastre no ambiente de produção.')
-    SECRET_KEY = 'REMOVIDO'
+    SECRET_KEY = get_random_secret_key()
 
 ALLOWED_HOSTS = ['*']
 
